@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil de DZIKONOU Yao Mensah</title>
+    <!-- Importation des polices et des icônes -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables de couleur : Bourgogne et Beige */
+        :root {
+            --primary-color: #8B0000; /* Bourgogne profond */
+            --secondary-color: #B22222; /* Rouge Brique */
+            --highlight-color: #FFD700; /* Or (pour les icônes/accents) */
+            --background-light: #F5F5DC; /* Beige clair */
+            --text-dark: #333;
+            --card-bg: #fff;
+            --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section (Bourgogne foncé) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 1px;
+            color: var(--highlight-color); /* Nom en or */
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+
+        /* ⭐⭐ NOUVEAU LAYOUT EN DEUX COLONNES (DESKTOP) ⭐⭐ */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 3fr; /* Colonne latérale 1/4, Contenu principal 3/4 */
+            gap: 30px;
+        }
+
+        .side-panel {
+            grid-column: 1 / 2;
+        }
+
+        .main-content {
+            grid-column: 2 / 3;
+        }
+        /* ⭐⭐ FIN NOUVEAU LAYOUT ⭐⭐ */
+
+        /* Card Style */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            border-top: 5px solid var(--secondary-color);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.5em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .icon-header {
+            color: var(--highlight-color);
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        /* Contact & Intérêts */
+        .contact-grid, .interets-list {
+            padding-top: 10px;
+        }
+        .contact-grid div {
+            margin-bottom: 8px;
+        }
+        .contact-grid div strong {
+            color: var(--primary-color);
+        }
+        .interets-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .interets-list li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            color: var(--text-dark);
+            /* Suppression de l'animation continue pour ce design */
+        }
+        .interets-list li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+
+        /* Competence Section */
+        .competence-list {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 15px;
+        }
+
+        .competence-list li {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .competence-list li:hover {
+            background-color: #fff5e6; /* Fond très clair au survol */
+        }
+        
+        /* ⭐⭐⭐ NOUVEL EFFET DE BANDEAU COULISSANT ("ÇA") ⭐⭐⭐ */
+        .skill-description {
+            overflow: hidden;
+            background-color: #fcfcf4; /* Couleur de fond très claire */
+            
+            /* État initial : Complètement masqué */
+            opacity: 0; 
+            max-height: 0; 
+            padding: 0 20px;
+            
+            /* Transition fluide */
+            transition: opacity 0.4s ease-out, 
+                        max-height 0.4s ease-out,
+                        padding 0.4s ease-out;
+
+            border-left: 5px solid var(--highlight-color); /* Bordure Or */
+            margin-top: 5px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+
+        .skill-description p {
+            margin: 15px 0;
+            color: var(--text-dark);
+        }
+
+        /* État actif : Déploiement vers le bas */
+        .skill-description.active {
+            opacity: 1; 
+            max-height: 150px; /* Taille suffisante pour le contenu */
+            padding: 15px 20px;
+        }
+        /* ⭐⭐⭐ FIN EFFET ⭐⭐⭐ */
+
+        /* Experience & Formation (Timeline) */
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--secondary-color);
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--highlight-color);
+            border: 3px solid var(--card-bg);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        .timeline-date {
+            font-style: italic;
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+            font-weight: 500;
+        }
+
+        .timeline-content h3 {
+            margin: 0 0 4px 0;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Styles pour les icônes */
+        .competence-list li i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+            font-size: 1.2em;
+        }
+
+        .timeline-date i {
+            margin-right: 5px;
+            color: #555;
+        }
+
+        /* --- Media Query pour le Responsive (Mobile) --- */
+        @media (max-width: 900px) {
+            .grid-layout {
+                grid-template-columns: 1fr; /* Passage à une seule colonne sur mobile */
+                gap: 20px;
+            }
+            .side-panel, .main-content {
+                grid-column: auto;
+            }
+            .container {
+                margin: 20px auto;
+            }
+            .hero h1 {
+                font-size: 2.2em;
+            }
+        }
+
+        /* Animation de titre */
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animated-title {
+            animation: slideInUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="animated-title">DZIKONOU Yao Mensah</h1>
+            <p>Technicien passionné en Métiers de l'Électricité et des Environnements Connectés (MELEC)</p>
+        </div>
+    </header>
+
+    <main class="container grid-layout">
+        
+        <div class="side-panel">
+            <section id="about" class="card">
+                <h2><i class="fas fa-user-circle icon-header"></i> À Propos</h2>
+                <p>
+                    Titulaire d'un BAC Professionnel en MELEC (Métiers de l'Électricité et de ses Environnements Connectés) de l'IFAD-Bâtiment. Fort de stages intensifs chez Ingénierie Globale (IG) et CER-ETI, j'ai acquis une expertise solide dans le transport, la distribution d'énergies électriques et la maintenance préventive des installations Basse et Moyenne Tension (BT/MT). Rigoureux et orienté sécurité, je suis prêt à appliquer mes compétences en câblage industriel, domotique et éclairage public.
+                </p>
+            </section>
+
+            <section id="contact" class="card">
+                <h2><i class="fas fa-envelope icon-header"></i> Contact</h2>
+                <div class="contact-grid">
+                    <div><strong>Téléphone :</strong> (+228) 70 10 21 41</div>
+                    <div><strong>Email :</strong> ducobugedeon@gmail.com</div>
+                    <div><strong>Adresse :</strong> Vakpossito, Lomé</div>
+                    <div><strong>Né le :</strong> 11 mai 2006</div>
+                    <div><strong>Nationalité :</strong> Togolaise</div>
+                </div>
+            </section>
+
+            <section id="interets" class="card">
+                <h2><i class="fas fa-star icon-header"></i> Centres d'Intérêt</h2>
+                <ul class="interets-list">
+                    <li><i class="fas fa-music"></i> Musique</li>
+                    <li><i class="fas fa-running"></i> Sport</li>
+                </ul>
+            </section>
+        </div>
+        
+        <div class="main-content">
+            <section id="competences" class="card">
+                <h2><i class="fas fa-bolt icon-header"></i> Compétences Techniques</h2>
+                <div class="competence-wrapper">
+                    <ul class="competence-list">
+                        <!-- Glissement 1 : Lecture de plans -->
+                        <li data-skill="lecture"><i class="fas fa-file-alt"></i> Lecture et interprétation de schémas électriques</li>
+                        <div id="desc-lecture" class="skill-description">
+                            <p>Compétence acquise à CER-ETI, essentielle pour décrypter les schémas techniques et les plans d'exécution, assurant la conformité du travail au projet initial.</p>
+                        </div>
+                        
+                        <!-- Glissement 2 : Câblage BT/MT -->
+                        <li data-skill="cablagebtmt"><i class="fas fa-sitemap"></i> Câblage BT/MT et pose de coffrets électriques</li>
+                        <div id="desc-cablagebtmt" class="skill-description">
+                            <p>Expertise développée chez Ingénierie Globale (IG) incluant l'étiquetage, le tirage de câble en Basse et Moyenne Tension (BT/MT), ainsi que l'installation et le câblage de coffrets électriques industriels et domestiques.</p>
+                        </div>
+                        
+                        <!-- Glissement 3 : Installation et mise en service -->
+                        <li data-skill="installation"><i class="fas fa-plug"></i> Installation et câblage des habitats et éclairages publics</li>
+                        <div id="desc-installation" class="skill-description">
+                            <p>Mise en œuvre physique des équipements, pose de conduits, raccordement dans les boîtes de connexion, et vérification du bon fonctionnement pour les installations de bâtiments et l'éclairage public.</p>
+                        </div>
+
+                        <!-- Glissement 4 : Maintenance -->
+                        <li data-skill="maintenance"><i class="fas fa-tools"></i> Maintenance préventive et Dépannage</li>
+                        <div id="desc-maintenance" class="skill-description">
+                            <p>Capacité à identifier et à résoudre des problèmes dans une installation existante (diagnostic), ainsi qu'à réaliser des opérations de maintenance préventive pour assurer la fiabilité et la sécurité du système.</p>
+                        </div>
+                        
+                        <!-- Glissement 5 : Domotique -->
+                        <li data-skill="domotique"><i class="fas fa-home"></i> Domotique et Câblage Industriel</li>
+                        <div id="desc-domotique" class="skill-description">
+                            <p>Formation en domotique à l'IFAD-Bâtiment pour la conception et l'installation de systèmes qui automatisent les tâches quotidiennes, combinée à une pratique solide en câblage industriel.</p>
+                        </div>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="experiences" class="card">
+                <h2><i class="fas fa-briefcase icon-header"></i> Expériences Professionnelles</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2023 - 2025</div>
+                        <div class="timeline-content">
+                            <h3>Stage - Ingénierie globale (IG)</h3>
+                            <p>Spécialité : Transport, Installation et distribution des énergies électriques. Activités principales : Etiquetage et tirage de câble en BT et MT, installation et câblage des éclairages publics, installation et pose de coffret électrique.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2024</div>
+                        <div class="timeline-content">
+                            <h3>Stagiaire - CER-ETI</h3>
+                            <p>Focus sur l'installation électrique des bâtiments, la maintenance préventive et la lecture/interprétation de schémas et plans électriques.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="formation" class="card">
+                <h2><i class="fas fa-graduation-cap icon-header"></i> Formation</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2022 - 2025</div>
+                        <div class="timeline-content">
+                            <h3>BAC Professionnel MELEC</h3>
+                            <p>Métiers de l'électricité et de ses environnements connectés - Institut de Formation en Alternance pour le Développement (IFAD) - Bâtiment. Formation en Domotique et Câblage Industriel.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date"><i class="far fa-calendar-alt"></i> 2019 - 2020</div>
+                        <div class="timeline-content">
+                            <h3>Brevet d'Étude du Premier Cycle (BEPC)</h3>
+                            <p>Diplôme général de fin de premier cycle.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillItems = document.querySelectorAll('#competences .competence-list li');
+
+            skillItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const skillId = item.getAttribute('data-skill');
+                    const description = document.getElementById(`desc-${skillId}`);
+
+                    // Utilise max-height pour l'effet de bandeau coulissant (le "ça")
+                    description.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
